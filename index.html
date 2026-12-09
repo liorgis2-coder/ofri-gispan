@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F5EEE3' stroke='%23AE8B55' stroke-width='2'/%3E%3Cpath d='M16 40h32M20 46h24M22 40a10 10 0 0 1 20 0' fill='none' stroke='%23AE8B55' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M32 20v6M20 26l4 4M44 26l-4 4' stroke='%23AE8B55' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Frank+Ruhl+Libre:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Frank+Ruhl+Libre:wght@300;400;500&family=Gveret+Levin&display=swap">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: an unhurried vertical journey. Full-bleed hero with a layered image composition, a breath,
@@ -869,6 +869,64 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opac
 .h-small[data-plate="fern"],.h-circle[data-plate="ripple"],.about-dot[data-plate="ripple"]{box-shadow:0 0 0 5px rgba(247,243,236,.7),0 0 0 6px rgba(201,208,190,.55),0 28px 54px -32px rgba(76,84,60,.42)}
 .ph[data-plate="ripple"] img{filter:contrast(1.06) saturate(1.08)}
 .h-circle[data-plate="ripple"]::after,.about-dot[data-plate="ripple"]::after{background:linear-gradient(165deg,rgba(247,243,236,.14),transparent 45%);box-shadow:inset 0 0 12px 1px rgba(247,243,236,.3)}
+
+/* =================== inspiration layer: handwritten headings, colour blocks, line-art leaves =================== */
+:root{--f-script:"Gveret Levin",var(--f-serif);--blk-sage:#7C8768;--blk-sage-soft:#A3AB8E;--blk-taupe:#9A8072;--blk-terra:#B26F4A;--on-blk:#FFFDF8;--on-blk-soft:rgba(255,250,242,.9)}
+/* handwritten line above every section title */
+.eyebrow{font-family:var(--f-script);font-size:clamp(1.5rem,2.5vw,1.9rem);letter-spacing:0;font-weight:400;line-height:1.15;color:var(--olive)}
+.s-hero .eyebrow{font-size:clamp(1.35rem,2.2vw,1.65rem)}
+.orn{display:block;width:150px;height:22px;margin:6px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 22'%3E%3Cg fill='none' stroke='%238E987A' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M8 11H62M98 11H152'/%3E%3Cpath transform='translate(22 11)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(40 11)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(22 11) scale(1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(40 11) scale(1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(138 11) scale(-1 1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(120 11) scale(-1 1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(138 11) scale(-1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(120 11) scale(-1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3C/g%3E%3Ccircle cx='80' cy='11' r='3' fill='%238E987A'/%3E%3Ccircle cx='70' cy='11' r='1.4' fill='%238E987A'/%3E%3Ccircle cx='90' cy='11' r='1.4' fill='%238E987A'/%3E%3C/svg%3E") center/contain no-repeat}
+/* the photo sits on an offset sage block (no thin ring) */
+.photo-block{z-index:0;background:linear-gradient(165deg,var(--blk-sage-soft),#939C80);transform:translate(-26px,30px);pointer-events:none}
+.photo-block::after{content:"";position:absolute;inset:14px;border-radius:inherit;border:1px solid rgba(255,253,248,.45)}
+.h-arch.ringed,.portrait.ringed{outline:none}
+.h-arch[data-photo],.portrait[data-photo]{z-index:1;box-shadow:0 30px 60px -36px rgba(76,84,60,.45)}
+@media(max-width:759px){.photo-block{transform:translate(-14px,18px)}.photo-block::after{inset:9px}}
+/* testimonials: dusty taupe block */
+.s-words{background:linear-gradient(180deg,#A0877A,var(--blk-taupe) 55%,#937A6C);color:var(--on-blk)}
+.s-words .eyebrow,.s-words blockquote,.s-words .q-key,.s-words .quote-h{color:var(--on-blk)}
+.s-words figcaption{color:#F4E6DA}
+.s-words summary,.s-words a{color:var(--on-blk);text-decoration-color:rgba(255,248,240,.55)}
+.s-words .q-full p{color:var(--on-blk-soft)}
+.s-words .q-dots button::after{border-color:var(--on-blk)}
+.s-words .q-dots button[aria-current="true"]::after{background:var(--on-blk)}
+.s-words .eyebrow::after,.s-close h2::before{content:"";display:block;width:150px;height:22px;margin:12px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 22'%3E%3Cg fill='none' stroke='%23FFF8EE' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M8 11H62M98 11H152'/%3E%3Cpath transform='translate(22 11)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(40 11)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(22 11) scale(1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(40 11) scale(1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(138 11) scale(-1 1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(120 11) scale(-1 1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(138 11) scale(-1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(120 11) scale(-1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3C/g%3E%3Ccircle cx='80' cy='11' r='3' fill='%23FFF8EE'/%3E%3Ccircle cx='70' cy='11' r='1.4' fill='%23FFF8EE'/%3E%3Ccircle cx='90' cy='11' r='1.4' fill='%23FFF8EE'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-close h2::before{margin:0 auto 18px}
+.s-words .words-tex{opacity:.1}
+.s-words .amb i{--c:rgba(255,240,226,.14)!important}
+.bot-words-a,.bot-words-b{color:#FFF4E8;--lf:rgba(255,244,232,.12);--o:.7}
+/* closing invitation: terracotta block */
+.s-close{background:radial-gradient(75% 65% at 50% 38%,#C2805B,var(--blk-terra) 58%,#9C5E3C);color:var(--on-blk)}
+.s-close h2{color:var(--on-blk)}
+.close-sub,.close-phone,.cf-note{color:var(--on-blk-soft)}
+.close-phone a{color:var(--on-blk)}
+.s-close .stars,.s-close .moons{display:none}
+.close-seed{color:#FFF4E6;opacity:.1}
+.s-close .emblem{color:#FFF4E6;filter:none}
+.close-img{opacity:.1}
+.close-form summary{color:var(--on-blk);text-decoration-color:rgba(255,248,240,.6)}
+.s-close .field label{color:var(--on-blk)}
+.s-close .btn-light{background:var(--on-blk);color:#8A5232}
+.bot-close-a,.bot-close-b{color:#FFF4E6;--lf:rgba(255,244,230,.14)}
+.s-close .amb i:nth-child(1){--c:rgba(230,170,128,.4)}
+.s-close .amb i:nth-child(2){--c:rgba(255,226,196,.16)}
+.s-close .amb i:nth-child(3){--c:rgba(150,86,52,.3)}
+/* a quiet sage block for the quote on the about page */
+.blk-sage{background:linear-gradient(170deg,#85906F,var(--blk-sage));color:var(--on-blk);position:relative;overflow:clip}
+.blk-sage .pull{color:var(--on-blk);margin-inline:auto;text-align:center}
+.blk-sage .pull b{color:#F6E7D8;font-family:var(--f-script);font-size:1.5em;line-height:1.1}
+.blk-sage .pull::after{content:"";display:block;width:150px;height:22px;margin:22px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 22'%3E%3Cg fill='none' stroke='%23FFF8EE' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M8 11H62M98 11H152'/%3E%3Cpath transform='translate(22 11)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(40 11)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(22 11) scale(1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(40 11) scale(1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(138 11) scale(-1 1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(120 11) scale(-1 1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(138 11) scale(-1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3Cpath transform='translate(120 11) scale(-1 -1)' d='M0 0C4-6 11-8 16-6C12-1 6 1 0 0Z'/%3E%3C/g%3E%3Ccircle cx='80' cy='11' r='3' fill='%23FFF8EE'/%3E%3Ccircle cx='70' cy='11' r='1.4' fill='%23FFF8EE'/%3E%3Ccircle cx='90' cy='11' r='1.4' fill='%23FFF8EE'/%3E%3C/svg%3E") center/contain no-repeat}
+/* light sage sections a touch deeper, like the soft blocks in the inspiration */
+.sec-sage:not(.blk-sage){background:linear-gradient(180deg,#E3E8D9,#DCE2D0)}
+/* footer: sage block */
+.foot{background:var(--blk-sage);color:var(--on-blk-soft)}
+.foot .brand,.foot .brand b{color:var(--on-blk)}
+.foot .brand small{color:#EFE6D8}
+.foot h3{font-family:var(--f-script);font-size:1.5rem;letter-spacing:0;font-weight:400;color:var(--on-blk);margin-bottom:8px}
+.foot a{color:var(--on-blk-soft)}
+.foot a:hover{color:var(--on-blk);text-decoration-color:rgba(255,248,240,.7)}
+.foot-bottom{border-top-color:rgba(255,253,248,.28)}
+.foot-bottom > span:first-child{font-family:var(--f-script);font-size:1.35rem;color:var(--on-blk)}
 </style>
 </head>
 <body>
@@ -1073,6 +1131,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opac
       <div class="hero-art">
         <span class="h-halo" aria-hidden="true"></span>
         <svg class="seed h-seed" viewBox="0 0 220 220" aria-hidden="true"><use href="#seed"/></svg>
+        <span class="h-arch arch photo-block" aria-hidden="true"></span>
         <span class="ph h-arch arch ringed" data-plate="window" data-photo data-speed="-0.03" style="--pos:38% 45%"><img alt=""><em class="ph-note">כאן תיכנס התמונה של עפרי</em></span>
         <span class="ph h-circle blob" data-plate="ripple" data-speed="0.09" aria-hidden="true" style="--pos:50% 50%;--zoom:1.04"><img alt=""></span>
       </div>
@@ -1214,6 +1273,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opac
         </div>
       </div>
       <div class="about-art">
+        <span class="portrait arch photo-block" aria-hidden="true"></span>
         <span class="ph portrait arch ringed" data-plate="window" data-photo style="--pos:74% 30%;--zoom:1.35"><img alt=""><em class="ph-note">כאן תיכנס התמונה של עפרי</em></span>
         <span class="ph about-dot blob" data-plate="ripple" data-speed="0.07" aria-hidden="true" style="--zoom:1.04"><img alt=""></span>
       </div>
@@ -1236,7 +1296,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opac
     </div>
   </section>
 
-  <section class="sec sec-sage">
+  <section class="sec sec-sage blk-sage">
     <div class="wrap narrow">
       <p class="pull rv">כשאנחנו מתבוננים בחיינו מתוך תמונה רחבה יותר, נפתחת אפשרות לראות גם מעבר לכאב, לגלות משמעות חדשה ולהתחבר לפוטנציאל הטמון בנו.<b>כאב = אהבה</b></p>
     </div>
